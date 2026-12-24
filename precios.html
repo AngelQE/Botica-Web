@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de precios para boticas: por unidad y por caja</title>
+<meta name="description" content="Calcula el precio de venta de una caja y de cada tableta según tu costo y la ganancia que quieres. Con IGV y redondeo.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b3b3a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Calculadora de precios para boticas: por unidad y por caja">
+<meta property="og:description" content="Calcula el precio de venta de una caja y de cada tableta según tu costo y la ganancia que quieres. Con IGV y redondeo.">
+<meta property="og:image" content="https://angelqe.github.io/Botica-Web/img/compartir.jpg">
+<link rel="canonical" href="https://angelqe.github.io/Botica-Web/precios.html">
+<link rel="icon" type="image/svg+xml" href="img/icono.svg">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="js/contacto.js" defer></script>
+<script src="js/comun.js" defer></script>
+<script src="js/precios.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="img/icono.svg" width="34" height="34" alt="">Botica en Línea</a>
+  <nav aria-label="Herramientas"><a href="vencimientos.html">Vencimientos</a><a href="precios.html" aria-current="page">Precios</a><a href="caja.html">Caja</a><a href="codigos.html">Códigos</a><a href="sistema.html">Sistema</a></nav>
+</header>
+<main id="contenido">
+<div class="herramienta">
+<h1>Precio por unidad y por caja</h1>
+<p class="bajada">Para cuando vendes por tableta y no quieres salir perdiendo.</p>
+<div class="dos">
+<form class="panel" id="calculo">
+  <label>Costo de la caja (S/)<input name="costo" inputmode="decimal" value="12.00" autocomplete="off"></label>
+  <label>Unidades que trae<input name="unidades" type="number" min="1" step="1" value="100"></label>
+  <label class="marcar"><input name="igv" type="checkbox"> El costo no incluye IGV (sumar 18 %)</label>
+  <label>Ganancia que quieres (%)<input name="porciento" inputmode="decimal" value="30" autocomplete="off"></label>
+  <fieldset><legend>Ese porcentaje es</legend><label class="marcar"><input type="radio" name="tipo" value="costo" checked> sobre lo que me costó</label><label class="marcar"><input type="radio" name="tipo" value="venta"> sobre el precio de venta</label></fieldset>
+  <label>Redondear a<select name="redondeo"><option value="10" selected>10 céntimos</option><option value="50">50 céntimos</option><option value="100">1 sol</option><option value="1">Sin redondear</option></select></label>
+</form>
+<div><p class="falta" id="problema" role="alert"></p><section class="salida" id="resultado" aria-live="polite">
+  <p>Vende cada unidad a</p><p class="cifra" id="precio-unidad"></p>
+  <dl><dt data-por-unidad>Caja completa, con la misma ganancia</dt><dd data-por-unidad id="precio-caja"></dd><dt data-por-unidad>Cada unidad te cuesta</dt><dd data-por-unidad id="costo-unidad"></dd><dt data-por-unidad>Ganas por unidad</dt><dd data-por-unidad id="gana-unidad"></dd><dt>Ganas si vendes toda la caja</dt><dd id="gana-caja"></dd><dt>Ganancia real sobre el costo</dt><dd id="sobre-costo"></dd><dt>Ganancia real sobre la venta</dt><dd id="sobre-venta"></dd></dl>
+  <p class="nota" id="limite"></p></section></div>
+</div>
+<section class="explica"><h2>Sobre el costo o sobre la venta</h2><p>No es lo mismo. Si algo te cuesta S/ 10 y ganas 30 % sobre el costo, lo vendes a S/ 13. Si quieres que el 30 % de cada venta sea ganancia, debes venderlo a S/ 14.30. Pregunta siempre de cuál te hablan cuando un proveedor te ofrece un margen.</p><p class="ayuda">Algunos medicamentos están exonerados de IGV. Revisa tu factura de compra antes de marcar esa opción.</p></section>
+<aside class="invita"><p>El sistema de pago recuerda el costo y el precio de cada ingreso y calcula tu ganancia del mes.</p><a href="sistema.html">Conocer el sistema</a></aside>
+</div>
+</main>
+<footer><p>Herramientas gratis para boticas. Sin registro.</p><p>No usamos cookies. Lo que escribes se queda en tu navegador y no se envía a nadie.</p></footer>
+</body>
+</html>

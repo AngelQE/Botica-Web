@@ -1,13 +1,3 @@
-// Botones de contacto: aparecen cuando contacto.js tiene un dato
-const contacto = window.CONTACTO || {};
-const mensaje = encodeURIComponent('Hola, quiero una demostración de Botica en Línea para mi botica.');
-const destino = contacto.whatsapp ? 'https://wa.me/' + contacto.whatsapp.replace(/\D/g, '') + '?text=' + mensaje
-    : contacto.correo ? 'mailto:' + contacto.correo + '?subject=' + encodeURIComponent('Demostración de Botica en Línea') : '';
-if (destino) {
-    document.querySelectorAll('[data-contacto]').forEach(function (enlace) { enlace.href = destino; enlace.hidden = false; });
-    document.querySelector('[data-contacto-bloque]').hidden = false;
-}
-
 // La demostración reparte igual que el sistema: primero el lote que vence antes
 const lotes = Array.from(document.querySelectorAll('.lote')).map(function (nodo) {
     const caja = nodo.querySelector('.tabletas');

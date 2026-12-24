@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema para boticas: ventas, lotes y caja</title>
+<meta name="description" content="Descuenta cada venta del lote que vence antes, avisa qué está por vencer y cuadra la caja en efectivo, Yape y Plin.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b3b3a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Sistema para boticas: ventas, lotes y caja">
+<meta property="og:description" content="Descuenta cada venta del lote que vence antes, avisa qué está por vencer y cuadra la caja en efectivo, Yape y Plin.">
+<meta property="og:image" content="https://angelqe.github.io/Botica-Web/img/compartir.jpg">
+<link rel="canonical" href="https://angelqe.github.io/Botica-Web/sistema.html">
+<link rel="icon" type="image/svg+xml" href="img/icono.svg">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="js/contacto.js" defer></script>
+<script src="js/comun.js" defer></script>
+<script src="js/sistema.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="img/icono.svg" width="34" height="34" alt="">Botica en Línea</a>
+  <nav aria-label="Herramientas"><a href="vencimientos.html">Vencimientos</a><a href="precios.html">Precios</a><a href="caja.html">Caja</a><a href="codigos.html">Códigos</a><a href="sistema.html" aria-current="page">Sistema</a></nav>
+</header>
+<main id="contenido">
+<section class="portada" id="inicio">
+  <div class="mensaje">
+    <h1>Vende primero lo que vence antes</h1>
+    <p class="bajada">Cada medicamento que caduca en el estante es plata perdida. Este sistema te dice de qué caja entregar en cada venta, y descuenta el stock solo. Es de pago y opcional: las <a href="index.html">herramientas gratis</a> no cambian.</p>
+    <div class="acciones"><a class="boton" data-contacto hidden href="sistema.html">Pedir una demostración</a><a class="boton claro" href="#dia">Ver cómo funciona</a></div>
+  </div>
+  <div class="prueba" role="group" aria-labelledby="titulo-prueba">
+    <div class="pedido">
+      <p id="titulo-prueba">Un cliente pide <strong>ibuprofeno</strong></p>
+      <div class="cantidad"><button type="button" data-paso="-1" aria-label="Una tableta menos">−</button><output id="unidades" aria-live="off">8</output><button type="button" data-paso="1" aria-label="Una tableta más">+</button></div>
+    </div>
+    <ul class="lotes" id="lotes">
+      <li class="lote pronto" data-stock="6"><div><strong>Lote A118</strong><span data-dias="18">vence en 18 días</span></div><p class="tabletas" aria-hidden="true"></p></li>
+      <li class="lote medio" data-stock="8"><div><strong>Lote B204</strong><span data-dias="75">vence en 75 días</span></div><p class="tabletas" aria-hidden="true"></p></li>
+      <li class="lote lejos" data-stock="10"><div><strong>Lote C331</strong><span data-dias="410">vence en 13 meses</span></div><p class="tabletas" aria-hidden="true"></p></li>
+    </ul>
+    <p class="entrega" id="entrega" aria-live="polite">Entrega 6 del lote A118 y 2 del lote B204.</p>
+  </div>
+</section>
+
+<section class="pantalla" aria-label="Pantalla de venta">
+  <picture><source type="image/avif" sizes="(min-width: 1200px) 1120px, 94vw" srcset="img/venta-720.avif 720w, img/venta-1440.avif 1440w"><source type="image/webp" sizes="(min-width: 1200px) 1120px, 94vw" srcset="img/venta-720.webp 720w, img/venta-1440.webp 1440w"><img src="img/venta.jpg" width="1440" height="832" alt="Pantalla de nueva venta: el carrito indica entregar 35 unidades de un lote y 5 de otro, con el total y los medios de pago."></picture>
+  <p>Así se ve al vender: el color avisa qué tan cerca está el vencimiento.</p>
+</section>
+
+<section class="dia" id="dia">
+  <h2>Un día en la botica</h2>
+  <ol>
+    <li><time>8:00</time><div><h3>Abres la caja</h3><p>Anotas con cuánto empiezas en efectivo y en la billetera digital. Las alertas ya muestran lo vencido, lo que vence pronto y lo que se está acabando.</p></div></li>
+    <li><time>10:30</time><div><h3>Piden una marca que no tienes</h3><p>Escribes el nombre y debajo aparecen los productos con el mismo principio activo que sí tienen stock. No pierdes la venta.</p></div></li>
+    <li><time>15:00</time><div><h3>Llega el pedido</h3><p>Escaneas la caja con un lector USB. Si trae código DataMatrix, el lote y el vencimiento se llenan solos. El kárdex guarda cada ingreso.</p></div></li>
+    <li><time>21:00</time><div><h3>Cierras sin sorpresas</h3><p>El sistema suma efectivo por un lado y Yape o Plin por el otro. Escribes lo que contaste y ves si falta o sobra.</p></div></li>
+  </ol>
+</section>
+
+<section class="movil" id="celular">
+  <div class="telefonos">
+    <picture><source type="image/avif" srcset="img/celular-390.avif 390w, img/celular-780.avif 780w" sizes="270px"><source type="image/webp" srcset="img/celular-390.webp 390w, img/celular-780.webp 780w" sizes="270px"><img loading="lazy" src="img/celular.jpg" width="780" height="1688" alt="Venta en el celular, con los lotes por entregar y el botón Confirmar venta."></picture>
+    <picture><source type="image/avif" srcset="img/alertas-390.avif 390w, img/alertas-780.avif 780w" sizes="270px"><source type="image/webp" srcset="img/alertas-390.webp 390w, img/alertas-780.webp 780w" sizes="270px"><img loading="lazy" src="img/alertas.jpg" width="780" height="1688" alt="Alertas en el celular: un producto vencido y uno agotado."></picture>
+  </div>
+  <div>
+    <h2>El celular también es tu caja</h2>
+    <p>Abres la cámara, apuntas al código que muestra la computadora e ingresas. No hay nada que instalar.</p>
+    <p>Cada persona entra con su cuenta: quien vende no ve costos, reportes ni usuarios.</p>
+  </div>
+</section>
+
+<section class="preguntas" id="preguntas">
+  <h2>Preguntas frecuentes</h2>
+  <details><summary>¿Tengo que volver a escribir todo mi inventario?</summary><p>No. Descargas una plantilla de Excel, pegas tus productos con su lote y vencimiento, y el sistema te muestra los errores antes de guardar.</p></details>
+  <details><summary>¿Sirve el lector de código de barras que ya tengo?</summary><p>Si es USB y escribe como un teclado, sí. Lee el código de barras común. Para leer también el lote y el vencimiento hace falta un lector 2D.</p></details>
+  <details><summary>¿Emite boletas electrónicas?</summary><p>Sí, a través de APIsPERU, un servicio aparte que contrata tu botica. Sin él, el sistema genera notas de venta internas, que no reemplazan a la boleta.</p></details>
+  <details><summary>¿Y si dejo de pagar?</summary><p>Puedes seguir consultando y descargando tus datos. Lo que se detiene es registrar ventas nuevas.</p></details>
+</section>
+
+<section class="cierre" data-contacto-bloque hidden>
+  <h2>Pruébalo con los productos de tu botica</h2>
+  <a class="boton blanco" data-contacto href="sistema.html">Pedir una demostración</a>
+</section>
+</main>
+<footer><p>Herramientas gratis para boticas. Sin registro.</p><p>No usamos cookies. Lo que escribes se queda en tu navegador y no se envía a nadie.</p></footer>
+</body>
+</html>

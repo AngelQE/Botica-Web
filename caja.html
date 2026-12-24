@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuadre de caja gratis: billetes, monedas, Yape y Plin</title>
+<meta name="description" content="Cuenta billetes y monedas, suma Yape y Plin y descubre si tu caja cuadra, falta o sobra. Gratis y sin registro.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b3b3a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Cuadre de caja gratis: billetes, monedas, Yape y Plin">
+<meta property="og:description" content="Cuenta billetes y monedas, suma Yape y Plin y descubre si tu caja cuadra, falta o sobra. Gratis y sin registro.">
+<meta property="og:image" content="https://angelqe.github.io/Botica-Web/img/compartir.jpg">
+<link rel="canonical" href="https://angelqe.github.io/Botica-Web/caja.html">
+<link rel="icon" type="image/svg+xml" href="img/icono.svg">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="js/contacto.js" defer></script>
+<script src="js/comun.js" defer></script>
+<script src="js/caja.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="img/icono.svg" width="34" height="34" alt="">Botica en Línea</a>
+  <nav aria-label="Herramientas"><a href="vencimientos.html">Vencimientos</a><a href="precios.html">Precios</a><a href="caja.html" aria-current="page">Caja</a><a href="codigos.html">Códigos</a><a href="sistema.html">Sistema</a></nav>
+</header>
+<main id="contenido">
+<div class="herramienta">
+<h1>Cuadre de caja</h1>
+<p class="bajada">Cierre del <span id="hoy"></span>. Cuenta lo que hay y compáralo con lo que debería haber.</p>
+<form id="cuadre"><div class="dos">
+  <fieldset class="panel"><legend>Lo que hay en la caja</legend><div id="conteo" class="conteo"></div><p class="total"><span>Contado</span><strong id="contado">S/ 0.00</strong></p></fieldset>
+  <div class="columna">
+    <fieldset class="panel"><legend>Efectivo</legend><div class="campos tres"><label>Con cuánto empezaste<input name="inicio" inputmode="decimal" placeholder="0.00" autocomplete="off"></label><label>Ventas en efectivo<input name="ventas" inputmode="decimal" placeholder="0.00" autocomplete="off"></label><label>Gastos pagados de caja<input name="gastos" inputmode="decimal" placeholder="0.00" autocomplete="off"></label></div><p class="total"><span>Debería haber</span><strong id="esperado">S/ 0.00</strong></p><p class="total final" role="status"><span>Resultado</span><strong id="diferencia">—</strong></p></fieldset>
+    <fieldset class="panel"><legend>Yape, Plin y otros</legend><div class="campos tres"><label>Saldo al empezar<input name="inicioDigital" inputmode="decimal" placeholder="0.00" autocomplete="off"></label><label>Ventas digitales<input name="ventasDigital" inputmode="decimal" placeholder="0.00" autocomplete="off"></label><label>Pagos que hiciste<input name="gastosDigital" inputmode="decimal" placeholder="0.00" autocomplete="off"></label><label>Saldo que ves ahora<input name="saldo" inputmode="decimal" placeholder="0.00" autocomplete="off"></label></div><p class="total"><span>Debería haber</span><strong id="esperado-digital">S/ 0.00</strong></p><p class="total final" role="status"><span>Resultado</span><strong id="diferencia-digital">—</strong></p></fieldset>
+  </div>
+</div></form>
+<div class="barra no-imprime"><button class="boton claro chico" id="imprimir" type="button">Imprimir</button><button class="enlace" id="nuevo" type="button">Empezar otro cuadre</button></div>
+<aside class="invita"><p>El sistema de pago ya sabe cuánto vendiste en cada medio: solo cuentas y confirmas.</p><a href="sistema.html">Conocer el sistema</a></aside>
+</div>
+</main>
+<footer><p>Herramientas gratis para boticas. Sin registro.</p><p>No usamos cookies. Lo que escribes se queda en tu navegador y no se envía a nadie.</p></footer>
+</body>
+</html>

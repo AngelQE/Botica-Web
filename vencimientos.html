@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de vencimientos gratis para boticas</title>
+<meta name="description" content="Pega tu lista de medicamentos y ordénala por fecha de vencimiento, con colores y el valor en riesgo. Gratis y sin registro.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b3b3a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Control de vencimientos gratis para boticas">
+<meta property="og:description" content="Pega tu lista de medicamentos y ordénala por fecha de vencimiento, con colores y el valor en riesgo. Gratis y sin registro.">
+<meta property="og:image" content="https://angelqe.github.io/Botica-Web/img/compartir.jpg">
+<link rel="canonical" href="https://angelqe.github.io/Botica-Web/vencimientos.html">
+<link rel="icon" type="image/svg+xml" href="img/icono.svg">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="js/contacto.js" defer></script>
+<script src="js/comun.js" defer></script>
+<script src="js/vencimientos.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="img/icono.svg" width="34" height="34" alt="">Botica en Línea</a>
+  <nav aria-label="Herramientas"><a href="vencimientos.html" aria-current="page">Vencimientos</a><a href="precios.html">Precios</a><a href="caja.html">Caja</a><a href="codigos.html">Códigos</a><a href="sistema.html">Sistema</a></nav>
+</header>
+<main id="contenido">
+<div class="herramienta">
+<h1>Control de vencimientos</h1>
+<p class="bajada">Agrega tus productos o pégalos desde Excel. Lo que vence primero queda arriba.</p>
+<div class="niveles"><div class="vencido" data-nivel="vencido"><strong>0</strong><span>Vencidos</span><small></small></div><div class="pronto" data-nivel="pronto"><strong>0</strong><span>Menos de 30 días</span><small></small></div><div class="medio" data-nivel="medio"><strong>0</strong><span>De 30 a 90 días</span><small></small></div><div class="lejos" data-nivel="lejos"><strong>0</strong><span>Más de 90 días</span><small></small></div></div>
+<form class="panel no-imprime" id="agregar"><div class="campos">
+  <label class="ancho">Producto<input name="producto" required maxlength="120" autocomplete="off"></label>
+  <label>Lote<input name="lote" maxlength="40" autocomplete="off"></label>
+  <label>Vence<input name="vence" required placeholder="12/2027" autocomplete="off" aria-describedby="ayuda-fecha"></label>
+  <label>Cantidad<input name="cantidad" type="number" min="1" step="1" value="1" required></label>
+  <label>Costo por unidad (opcional)<input name="costo" inputmode="decimal" placeholder="0.35" autocomplete="off"></label>
+</div><p class="ayuda" id="ayuda-fecha">La fecha puede ser 31/12/2027, o 12/2027 si la caja solo trae mes y año.</p><button class="boton" type="submit">Agregar</button></form>
+<details class="no-imprime"><summary>Pegar muchos desde Excel</summary><div class="pega"><label for="texto">Copia las columnas en este orden: producto, lote, vencimiento, cantidad y costo.</label><textarea id="texto" rows="6" spellcheck="false"></textarea><button class="boton claro" id="pegar" type="button">Agregar la lista</button></div></details>
+<p class="aviso" id="aviso" role="status"></p>
+<div id="vacio" class="vacio no-imprime"><p>Tu lista está vacía.</p><button class="boton claro" id="ejemplo" type="button">Ver un ejemplo</button></div>
+<div id="lista" hidden><div class="barra no-imprime"><button class="boton claro chico" id="bajar" type="button">Descargar para Excel</button><button class="boton claro chico" id="imprimir" type="button">Imprimir</button><button class="enlace" id="vaciar" type="button">Borrar la lista</button></div>
+<table><thead><tr><th scope="col">Producto</th><th scope="col">Lote</th><th scope="col">Vence</th><th scope="col">Cantidad</th><th scope="col">Valor</th><th scope="col"><span class="oculto">Quitar</span></th></tr></thead><tbody id="filas"></tbody></table></div>
+<p class="ayuda no-imprime">La lista se guarda solo en este equipo. Descárgala de vez en cuando: si borras los datos del navegador, se pierde.</p>
+<aside class="invita"><p>El sistema de pago lleva esta lista solo: se actualiza con cada venta y cada compra.</p><a href="sistema.html">Conocer el sistema</a></aside>
+</div>
+</main>
+<footer><p>Herramientas gratis para boticas. Sin registro.</p><p>No usamos cookies. Lo que escribes se queda en tu navegador y no se envía a nadie.</p></footer>
+</body>
+</html>

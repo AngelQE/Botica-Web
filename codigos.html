@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lector y verificador de códigos de barras de medicamentos</title>
+<meta name="description" content="Comprueba un código EAN-13 y obtén el lote y el vencimiento de un DataMatrix. Con lector USB o la cámara del celular.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#0b3b3a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_PE">
+<meta property="og:title" content="Lector y verificador de códigos de barras de medicamentos">
+<meta property="og:description" content="Comprueba un código EAN-13 y obtén el lote y el vencimiento de un DataMatrix. Con lector USB o la cámara del celular.">
+<meta property="og:image" content="https://angelqe.github.io/Botica-Web/img/compartir.jpg">
+<link rel="canonical" href="https://angelqe.github.io/Botica-Web/codigos.html">
+<link rel="icon" type="image/svg+xml" href="img/icono.svg">
+<link rel="apple-touch-icon" href="img/icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+<script src="js/contacto.js" defer></script>
+<script src="js/comun.js" defer></script>
+<script src="js/codigos.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="cabecera">
+  <a class="marca" href="index.html"><img src="img/icono.svg" width="34" height="34" alt="">Botica en Línea</a>
+  <nav aria-label="Herramientas"><a href="vencimientos.html">Vencimientos</a><a href="precios.html">Precios</a><a href="caja.html">Caja</a><a href="codigos.html" aria-current="page">Códigos</a><a href="sistema.html">Sistema</a></nav>
+</header>
+<main id="contenido">
+<div class="herramienta estrecha">
+<h1>Lector de códigos</h1>
+<p class="bajada">Escribe el código, usa tu lector USB o la cámara de un celular Android.</p>
+<div class="panel"><label for="codigo">Código de la caja</label><input id="codigo" autocomplete="off" spellcheck="false" autofocus><button class="boton" id="camara" type="button" hidden>Escanear con la cámara</button><video id="video" playsinline muted hidden></video><p class="falta" id="aviso-camara" role="alert"></p>
+<p class="ayuda">Prueba con: <button class="enlace" type="button" data-muestra="7750000000014">código de barras</button> <button class="enlace" type="button" data-muestra="(01)07750000000014(17)271231(10)A118">DataMatrix</button> <button class="enlace" type="button" data-muestra="7750000000015">código con error</button></p></div>
+<section class="lectura" id="lectura" aria-live="polite" hidden><h2></h2><dl></dl><p></p></section>
+<section class="explica"><h2>Dos códigos, distinta información</h2><p><strong>Código de barras</strong> (rayas con 13 números): dice qué producto es. No trae el lote ni el vencimiento.</p><p><strong>DataMatrix</strong> (cuadrado de puntos): puede traer además el lote, el vencimiento y la serie. Para leerlo con USB hace falta un lector 2D.</p><p class="ayuda">El código indica qué empresa lo registró, no dónde se fabricó. Que sea correcto tampoco prueba que el medicamento sea auténtico: ante una sospecha, consulta a DIGEMID.</p></section>
+<aside class="invita"><p>En el sistema de pago, escanear la caja llena el producto, el lote y el vencimiento por ti.</p><a href="sistema.html">Conocer el sistema</a></aside>
+</div>
+</main>
+<footer><p>Herramientas gratis para boticas. Sin registro.</p><p>No usamos cookies. Lo que escribes se queda en tu navegador y no se envía a nadie.</p></footer>
+</body>
+</html>

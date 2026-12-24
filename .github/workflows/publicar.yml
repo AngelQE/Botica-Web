@@ -1,0 +1,12 @@
+name: Publicar
+on:
+  push: {branches: [main]}
+permissions: {contents: write}
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      # GitHub Pages muestra la rama gh-pages.
+      - run: git push origin HEAD:gh-pages
